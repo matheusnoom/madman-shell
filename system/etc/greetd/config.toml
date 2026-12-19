@@ -1,0 +1,14 @@
+# greetd — Fita login screen isolated from the session user.
+# Install/test: sudo scripts/install-greeter.sh
+
+[general]
+# Greeter user uses nologin; greeter.qml explicitly starts the final session with start-hyprland.
+source_profile = false
+runfile = "/run/greetd.run"
+
+[default_session]
+command = "env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin Hyprland --config /etc/fita/greeter.lua"
+user = "greeter"
+
+[terminal]
+vt = 1

@@ -1,0 +1,30 @@
+# no temporary binaries
+*.tmp
+*.bak-*
+*.orig
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.log
+
+# local secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+auth.json
+.netrc
+.npmrc
+.aws/
+.gnupg/
+*.kdbx
