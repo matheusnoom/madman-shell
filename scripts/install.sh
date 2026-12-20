@@ -16,7 +16,7 @@ for arg in "$@"; do
 done
 
 command -v stow >/dev/null 2>&1 || {
-  echo "error: stow is missing (pacman -S stow)" >&2
+  echo "error: stow is missing (run: sudo $repo/scripts/install-deps.sh)" >&2
   exit 1
 }
 

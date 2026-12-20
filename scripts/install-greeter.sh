@@ -26,6 +26,8 @@ config=/etc/fita/greeter.lua
 test_unit=fita-greeter-test.service
 test_config=/etc/greetd/fita-test.toml
 qml_dir="$repo/shell/.config/quickshell/fita"
+# Transitive closure of local QML types used by greeter.qml (via LockSurface).
+# Add a file here whenever greeter.qml or LockSurface.qml starts using one.
 qml_files=(greeter.qml LockSurface.qml LockBackdrop.qml LockClock.qml LockField.qml Tokens.qml Clock.qml)
 previous_vt=
 test_started=0
@@ -95,7 +97,8 @@ install -o root -g root -m 0644 "$font_src" /usr/local/share/fonts/fita/NBArchit
 fc-cache -f /usr/local/share/fonts/fita >/dev/null
 
 # PAM service for the session lock. Additive file; safe before the test.
-install -o root -g root -m 0644 "$repo/system/etc/pam.d/quickshell" /etc/pam.d/quickshell
+# Delegate to install-pam.sh so backup and verification stay in one place.
+"$repo/scripts/install-pam.sh"
 
 # Stage the exact candidate files and test them on VT3. Live paths are
 # not touched in this phase, so a failed test changes nothing.

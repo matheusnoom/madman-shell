@@ -1,4 +1,7 @@
 hl.on("hyprland.start", function()
+    -- Polkit agent for pkexec prompts (e.g. battery charge limit in Battery.qml).
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+
     hl.exec_cmd("qs -c fita")
 
     -- awww-daemon restores the cached wallpaper. The file below is only a

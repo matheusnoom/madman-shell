@@ -16,10 +16,8 @@ from that repo.
 ## Requirements (Arch)
 
 ```sh
-sudo pacman -S hyprland quickshell kitty yazi awww grim slurp \
-  wl-clipboard brightnessctl networkmanager wireplumber pipewire polkit \
-  iproute2 gawk findutils fontconfig stow zsh upower vim \
-  ttf-jetbrains-mono-nerd noto-fonts
+sudo scripts/install-deps.sh              # core packages (single source: that script)
+scripts/install-deps.sh --print           # preview the package list, install nothing
 ```
 
 Optional: `greetd` (graphical login at boot, see below) and `hyprlock`
@@ -27,7 +25,7 @@ Optional: `greetd` (graphical login at boot, see below) and `hyprlock`
 
 Hardware assumptions:
 
-- Monitor `eDP-1` (`hypr/.config/hypr/monitors.lua`); adjust with `hyprctl monitors`.
+- Monitor: generic fallback for any output (`hypr/.config/hypr/monitors.lua`); uncomment the fixed-panel override there (e.g. ThinkPad `eDP-1`) if needed.
 - Keyboard ABNT2 `br` + `thinkpad60` (`hypr/.config/hypr/input.lua`, mirrored in the greeter).
 - Battery and backlight names are probed (`BAT0`/`BAT1`/`BATT`, `intel_backlight`/`amdgpu_bl0`/`acpi_video0`/`nvidia_0`).
 
@@ -72,7 +70,7 @@ wallpaper) and the lockscreen read from there. Screenshots go to
 ### Optional: boot greeter (greetd)
 
 ```sh
-sudo pacman -S --needed greetd
+sudo scripts/install-deps.sh --with-greeter   # core packages + greetd
 sudo scripts/install-greeter.sh              # black wallpaper (default)
 sudo scripts/install-greeter.sh --wallpaper current   # snapshot of live wallpaper
 sudo scripts/install-greeter.sh --wallpaper /path/image.png
@@ -124,6 +122,8 @@ steps above.
 
 ## Scripts
 
+- `scripts/install-deps.sh` — installs the Arch packages (`pacman -S --needed`); `--with-greeter` also installs `greetd`, `--print` only lists them.
+- `scripts/check.sh` — preflight: shell/Lua syntax, Python/TOML parse, `stow` dry-run; missing optional tools (shellcheck, qmllint) are skipped.
 - `scripts/install-pam.sh` — installs `/etc/pam.d/quickshell` (backup first). Run before `install.sh`.
 - `scripts/install.sh` — `stow -R` the packages, creates picture dirs, runs `fc-cache`. No reload.
 - `scripts/install-greeter.sh` — stages, tests on VT3, backs up, then publishes the greeter.
