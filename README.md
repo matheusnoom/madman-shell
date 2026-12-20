@@ -3,6 +3,10 @@
 Hyprland + Quickshell shell ("Fita"): bar, launcher, network/volume/battery
 panels, notifications, wallpaper picker and lockscreen.
 
+## Preview
+
+![madman-shell preview](assets/preview.png)
+
 Stow packages: `hypr`, `shell`, `kitty`, `yazi`. Each package mirrors
 `$HOME`; Stow creates the symlinks. This repo is independent: it does not
 depend on any dotfiles repo. If you also keep shell/terminal configs
