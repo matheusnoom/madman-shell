@@ -17,8 +17,9 @@ Singleton {
     property real inputVolume: 0
     property bool inputMuted: false
 
-    readonly property int percent: Math.round(volume * 100)
-    readonly property int inputPercent: Math.round(inputVolume * 100)
+    // PipeWire/wpctl volume is unbounded above 1.0; clamp only the display.
+    readonly property int percent: Math.max(0, Math.min(100, Math.round(volume * 100)))
+    readonly property int inputPercent: Math.max(0, Math.min(100, Math.round(inputVolume * 100)))
 
     property var nodes: []
 

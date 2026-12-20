@@ -235,7 +235,7 @@ Column {
 
                     SegMeter {
                         Layout.fillWidth: true
-                        value: Player.length > 0 ? Player.position / Player.length : 0
+                        value: Player.progress
                         interactive: Player.length > 0
                         onCommitted: v => Player.seek(v)
                     }

@@ -33,8 +33,9 @@ Singleton {
 
     property real position: 0
 
-    readonly property string elapsed: format(position)
-    readonly property string total: format(length)
+    readonly property string elapsed: format(length > 0 ? Math.min(position, length) : position)
+    readonly property string total: length > 0 ? format(length) : "--:--"
+    readonly property real progress: length > 0 ? Math.max(0, Math.min(1, position / length)) : 0
 
     function format(sec) {
         const s = Math.max(0, Math.floor(sec));
@@ -60,7 +61,7 @@ Singleton {
 
     function seek(fraction) {
         if (player && player.canSeek && length > 0)
-            player.position = fraction * length;
+            player.position = Math.max(0, Math.min(1, fraction)) * length;
     }
 
     function sync() {
