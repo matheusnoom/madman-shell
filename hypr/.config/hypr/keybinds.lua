@@ -53,8 +53,8 @@ hl.bind(mainMod .. " + SHIFT + N",     hl.dsp.exec_cmd("qs ipc -c fita call fita
 hl.bind(mainMod .. " + SHIFT + K",     hl.dsp.exec_cmd("qs ipc -c fita call fita togglePanel kbd"))
 hl.bind(mainMod .. " + SHIFT + W",     hl.dsp.exec_cmd("qs ipc -c fita call fita togglePanel wall"))
 
--- Print: slurp region, grim capture, wl-copy to clipboard (needs grim, slurp, wl-clipboard).
-hl.bind("Print", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"))
+-- Print: slurp region, grim saves to ~/Pictures/Screenshots, wl-copy to clipboard (needs grim, slurp, wl-clipboard).
+hl.bind("Print", hl.dsp.exec_cmd("sh -c 'g=$(slurp); [ -n \"$g\" ] || exit 0; mkdir -p \"$HOME/Pictures/Screenshots\"; f=\"$HOME/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png\"; grim -g \"$g\" \"$f\" && wl-copy < \"$f\"'"))
 
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc -c fita call fita lock"))
 
